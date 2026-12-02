@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="robots" content="noindex, nofollow, noimageindex">
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+  <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
+  <meta http-equiv="Pragma" content="no-cache">
+  <meta http-equiv="Expires" content="0">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <title>Chivi en la Salesiana 💖</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;700;800&family=Pixelify+Sans:wght@500;700&family=Caveat:wght@500;700&family=Dancing+Script:wght@700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="estilo.css?v=31">
+</head>
+<body>
+  <canvas id="juego"></canvas>
+
+  <div id="hud">
+    <span class="panel" id="h-velas"></span>
+    <span class="panel" id="h-recuerdos"></span>
+    <span class="panel" id="h-notas"></span>
+    <span class="panel lugar" id="h-lugar"></span>
+    <button class="panel oculto" id="h-grande" title="Pantalla grande">⛶</button>
+    <button class="panel" id="h-musica" title="Música">🔊</button>
+  </div>
+
+  <div id="aviso" class="panel oculto"></div>
+
+  <div id="nota" class="oculto">
+    <div class="nota-titulo">💌 Notita de amor</div>
+    <div id="n-texto"></div>
+  </div>
+
+  <div id="joystick"><div id="palanca"></div></div>
+
+  <div id="soplar-caja" class="oculto">
+    <button class="grande" id="b-soplar">🌬️ Soplar las velas</button>
+  </div>
+  <div id="leer-caja" class="oculto">
+    <button class="grande brilla" id="b-leer">💌 Tienes una carta</button>
+    <button class="grande gris oculto" id="b-campus">🔁 Volver al campus</button>
+  </div>
+
+  <!-- Celular parado: pide girarlo -->
+  <div id="girar" class="oculto">
+    <div class="girar-cel">📱</div>
+    <div class="girar-titulo">Gira tu celular 💖</div>
+    <div class="girar-texto">Este juego se ve más lindo en horizontal.<br>Si no gira, activa la rotación automática.</div>
+    <button class="grande oculto" id="g-grande">⛶ Girar y poner en grande</button>
+  </div>
+
+  <!-- Pantalla de inicio -->
+  <div id="inicio" class="overlay">
+    <div class="papel inicio">
+      <div class="latido">💖</div>
+      <h1>Chivi en la <span>Salesiana</span></h1>
+      <p id="i-texto"></p>
+      <ul class="metas">
+        <li>🕯️ Encuentra las <b>19 velas</b> por el campus y dentro de los bloques</li>
+        <li>📸 Descubre los <b>recuerdos</b> y las <b>notitas de amor</b> 💌</li>
+        <li>🚪 Entra a los bloques caminando hacia sus puertas</li>
+        <li>💻 Al final, ve al <b>Laboratorio de Computación</b>: alguien te espera…</li>
+      </ul>
+      <p class="pista">Muévete con las flechas o W A S D. En el celular, arrastra el dedo en la pantalla. <b id="i-grande"></b></p>
+      <button class="grande" id="b-empezar">Empezar ✨</button>
+    </div>
+  </div>
+
+  <!-- Tarjeta de recuerdo -->
+  <div id="tarjeta" class="overlay oculto">
+    <div class="papel recuerdo">
+      <div class="polaroid inclinada"><span class="cinta"></span><div class="foto"><img id="t-foto" alt=""><div id="t-sinfoto">💞</div></div></div>
+      <div class="lado">
+        <div class="etiqueta" id="t-etiqueta"></div>
+        <h2 id="t-titulo"></h2>
+        <p id="t-texto"></p>
+        <button class="grande" id="t-boton">Seguir explorando ➜</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Quiz: ¿Cuánto lo conoces? -->
+  <div id="quiz" class="overlay oculto">
+    <div class="papel quiz">
+      <div class="etiqueta" id="q-etiqueta"></div>
+      <h2 id="q-titulo"></h2>
+      <div id="q-opciones"></div>
+      <p id="q-texto"></p>
+      <div class="q-botones"><button class="grande" id="q-boton"></button><button class="grande gris" id="q-no">Ahora no</button></div>
+    </div>
+  </div>
+
+  <!-- Juego de memoria con fotos -->
+  <div id="memoria" class="overlay oculto">
+    <div class="papel memoria">
+      <div class="etiqueta" id="m-etiqueta"></div>
+      <h2 id="m-titulo"></h2>
+      <p id="m-texto"></p>
+      <div id="m-tablero"></div>
+      <div class="q-botones"><button class="grande" id="m-boton"></button><button class="grande gris" id="m-no">Ahora no</button></div>
+    </div>
+  </div>
+
+  <!-- Álbum de fotos (biblioteca) -->
+  <div id="album" class="overlay oculto">
+    <div class="papel album">
+      <div class="etiqueta" id="a-etiqueta"></div>
+      <div class="polaroid" id="a-polaroid"><span class="cinta"></span><div class="foto"><img id="a-foto" alt=""></div><div id="a-texto"></div></div>
+      <div class="q-botones"><button class="grande chico" id="a-ant">◀</button><button class="grande" id="a-cerrar">Seguir explorando ➜</button><button class="grande chico" id="a-sig">▶</button></div>
+    </div>
+  </div>
+
+  <!-- Video en grande -->
+  <div id="cine" class="overlay oculto">
+    <div class="cine-caja">
+      <div class="cine-titulo" id="cine-titulo">🎬 Proyección especial para ti</div>
+      <canvas id="cine-lienzo" width="470" height="545"></canvas>
+      <div class="cine-botones"><button class="grande chico" id="cine-ant">◀</button><button class="grande" id="cine-cerrar">Volver al auditorio ✕</button><button class="grande chico" id="cine-sig">▶</button></div>
+    </div>
+  </div>
+
+  <!-- Sobre (se abre al tocarlo) -->
+  <div id="sobre" class="overlay oculto">
+    <div id="sobre-caja">
+      <div class="sobre">
+        <div class="s-fondo"></div>
+        <div class="s-papel"><span>💌</span></div>
+        <div class="s-frente"></div>
+        <div class="s-solapa"></div>
+        <div class="s-sello">♥</div>
+      </div>
+      <div class="sobre-para" id="sobre-para"></div>
+      <div class="sobre-pista">Toca el sobre para abrirlo</div>
+    </div>
+  </div>
+
+  <!-- Hoja de la carta -->
+  <div id="carta" class="overlay oculto">
+    <div class="hoja" id="c-hoja">
+      <span class="esq e1">❀</span><span class="esq e2">❀</span><span class="esq e3">❀</span><span class="esq e4">❀</span>
+      <div class="polaroid derecha" id="c-polaroid"><span class="cinta"></span><div class="foto"><img id="c-foto" alt=""></div></div>
+      <h2 id="c-titulo"></h2>
+      <div id="c-texto"></div>
+      <p class="firma" id="c-firma"></p>
+      <div class="centro" id="c-pie"><button class="grande" id="c-boton"></button></div>
+    </div>
+  </div>
+
+  <script src="config.js?v=31"></script>
+  <script src="motor.js?v=31"></script>
+  <script src="personajes.js?v=31"></script>
+  <script src="campus.js?v=31"></script>
+  <script src="interiores.js?v=31"></script>
+  <script src="video.js?v=31"></script>
+  <script src="juego.js?v=31"></script>
+</body>
+</html>
